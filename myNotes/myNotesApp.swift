@@ -25,6 +25,9 @@ struct myNotesApp: App {
     var body: some Scene {
         WindowGroup {
             TimelineView()
+                .onAppear {
+                    SampleDataService.seedIfNeeded(modelContext: sharedModelContainer.mainContext)
+                }
         }
         .modelContainer(sharedModelContainer)
     }
