@@ -2,8 +2,6 @@
 //  myNotesApp.swift
 //  myNotes
 //
-//  Created by hemini7 on 2026/1/15.
-//
 
 import SwiftUI
 import SwiftData
@@ -12,7 +10,8 @@ import SwiftData
 struct myNotesApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            Note.self,
+            Tag.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -25,7 +24,7 @@ struct myNotesApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TimelineView()
         }
         .modelContainer(sharedModelContainer)
     }
